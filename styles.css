@@ -98,6 +98,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+picture {
+  display: contents;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -382,14 +386,21 @@ button:not(:disabled),
   position: relative;
   display: grid;
   gap: 2.5rem;
-  padding: 4rem 0 5rem;
+  padding-block: 4rem 5rem;
 }
 
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1.1fr 0.9fr;
     align-items: end;
-    padding: 6rem 0 7rem;
+    padding-block: 6rem 7rem;
+  }
+}
+
+/* Wide enough that the hero is clear of the screen edge without a gutter */
+@media (min-width: 1216px) {
+  .hero-grid {
+    padding-inline: 0;
   }
 }
 
@@ -1198,7 +1209,7 @@ button:not(:disabled),
     0 0 2rem color-mix(in oklab, var(--slop-pink) 12%, transparent);
 }
 
-.leisure-studio-board > img {
+.leisure-studio-board img {
   width: 100%;
   height: 100%;
   object-fit: cover;
