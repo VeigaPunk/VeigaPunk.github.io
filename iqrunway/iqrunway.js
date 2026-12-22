@@ -176,7 +176,7 @@ async function loadBoard() {
   state.textContent = "Loading public run data…";
 
   try {
-    const response = await fetch("data/runs.json", { cache: "no-store" });
+    const response = await fetch("data/runs.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`data/runs.json returned ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data.runs)) throw new Error("data/runs.json has no runs array");

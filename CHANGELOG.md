@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-22 — Fresh pages, lighter home
+
+- `sw.js` is network-first: a deploy shows on the next load, sibling project sites are no longer cached
+- Home images ship as AVIF with the original JPEGs as fallback (all old image URLs unchanged)
+- Tetris Autopilot rotates, picks legal columns, and clears lines; no more pop-up on top out
+- Removed the unused `pages.yml`; Pages builds `main` directly. Run `scripts/smoke.sh` before publishing
+
 ## 2026-09-11 — IQRUNWAY leisure #5
 
 - Added a public-safe model assessment board at `/iqrunway/`
