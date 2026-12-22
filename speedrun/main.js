@@ -1,7 +1,7 @@
 function el(id) { return document.getElementById(id); }
 
 async function loadJson(path) {
-  const res = await fetch(path, { cache: "no-store" });
+  const res = await fetch(path, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${path} ${res.status}`);
   return res.json();
 }

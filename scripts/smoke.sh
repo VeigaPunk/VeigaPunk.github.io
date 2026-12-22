@@ -37,22 +37,6 @@ text_has() {
   fi
 }
 
-list_local_refs() {
-  # Extract src/href values from HTML without requiring rg -o
-  python3 - <<'PY'
-import re
-from pathlib import Path
-paths = ["index.html", "404.html"]
-seen = set()
-for p in paths:
-    t = Path(p).read_text(encoding="utf-8")
-    for m in re.finditer(r'(?:src|href)="([^"]+)"', t):
-        seen.add(m.group(1))
-for u in sorted(seen):
-    print(u)
-PY
-}
-
 need=(
   index.html styles.css main.js sw.js README.md LICENSE 404.html humans.txt
   sitemap.xml robots.txt site.webmanifest CHANGELOG.md
@@ -81,11 +65,18 @@ for needle in "Guns for Hire" "Wookieepedia" "Grokipedia" "Plazir-15" "N-2" "Glo
   fi
 done
 
-if contains "serviceWorker" main.js && contains "plazir15-v5" sw.js && contains "matchFirst" sw.js && contains "net-banner" index.html; then
+if contains "serviceWorker" main.js && contains "plazir15-v6" sw.js && contains "networkFirst" sw.js && contains "net-banner" index.html; then
   echo "OK  service worker + offline banner wiring"
 else
   echo "MISS service worker / offline banner wiring"
   fail=1
+fi
+
+echo "== service worker gate =="
+if command -v node >/dev/null 2>&1; then
+  node scripts/sw-check.js || fail=1
+else
+  echo "SKIP service worker behaviour (no node)"
 fi
 
 if matches_re 'fonts\.googleapis|fonts\.gstatic' index.html styles.css; then
@@ -128,19 +119,8 @@ else
   fail=1
 fi
 
-echo "== asset ref gate =="
-while IFS= read -r u; do
-  case "$u" in
-    ""|http*|https*|\#*|mailto:*|data:*) continue ;;
-  esac
-  u="${u%%\?*}"; u="${u%%\#*}"
-  if [[ -e "$u" ]]; then
-    echo "OK  asset $u"
-  else
-    echo "MISS asset $u"
-    fail=1
-  fi
-done < <(list_local_refs)
+echo "== page gate =="
+python3 scripts/page-check.py || fail=1
 
 if command -v python3 >/dev/null 2>&1 && command -v curl >/dev/null 2>&1; then
   echo "== local server probe =="
@@ -185,12 +165,12 @@ if [[ "${SMOKE_LIVE:-}" == "1" ]]; then
   else
     echo "OK  live has no Google Fonts CDN"
   fi
-  body_js=$(curl -s "${base}/main.js")
-  for needle in focusHashTarget is-scrolled requestAnimationFrame share-site BALLOT_KEY; do
-    if echo "$body_js" | text_has "$needle"; then
-      echo "OK  live main.js has $needle"
+  # What is live must be what is committed here
+  for f in index.html styles.css main.js sw.js snake/snake.js tetris/tetris.js; do
+    if curl -fsS "${base}/${f}" | cmp -s - "$f"; then
+      echo "OK  live $f == local"
     else
-      echo "FAIL live main.js missing $needle"
+      echo "FAIL live $f differs from local (Pages still building, or not deployed)"
       fail=1
     fi
   done
