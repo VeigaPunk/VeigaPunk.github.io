@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extension and connector showcases</title>
+<meta name="description" content="Short videos of Search, rosebutton, kraken-muse-connector and agent-chat-bridge.">
+<link rel="icon" href="../assets/favicon.svg">
+<style>
+@font-face{font-family:"JB";src:url(../assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2);font-display:swap}
+@font-face{font-family:"JB";font-weight:700;src:url(../assets/fonts/JetBrainsMonoNLNerdFontMono-Bold.woff2);font-display:swap}
+*{box-sizing:border-box;margin:0}body{font:16px/1.55 JB,ui-monospace,monospace;color:#fff}
+section{padding:clamp(32px,6vw,88px) 16px;display:grid;gap:20px 48px;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
+section>*{min-width:0}h1,h2{font-size:clamp(24px,3vw,40px);line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}p{margin:12px 0}a{color:inherit}video{width:100%;display:block;border-radius:12px}
+@media(min-width:900px){section{padding-inline:64px}}@media(max-width:899px){section{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section style="background:#1f40ed"><div><h1>Search</h1><p>Ask the web from the side panel. Every answer has numbered sources.</p><a href="https://github.com/VeigaPunk/searchxxt">Code and install</a></div><video controls playsinline preload="none" poster="search.jpg" src="search-landscape.mp4"></video></section>
+<section style="background:#9f2b3f"><div><h2>rosebutton</h2><p>Click a page to get a pixel's color or a text's font. Works offline.</p><a href="https://github.com/VeigaPunk/rosebuttonxxt">Code and install</a></div><video controls playsinline preload="none" poster="rosebutton.jpg" src="rosebutton-landscape.mp4"></video></section>
+<section style="background:#e8b33f;color:#16130b"><div><h2>kraken-muse-connector</h2><p>Read-only Kraken access for Muse, signed on your own machine. Independent project, not made by Kraken.</p><a href="https://github.com/VeigaPunk/kraken-muse-connector">Code and setup</a></div><video controls playsinline preload="none" poster="kraken.jpg" src="kraken-landscape.mp4"></video></section>
+<section style="background:#12403c"><div><h2>agent-chat-bridge</h2><p>Chat with Claude from WhatsApp or Telegram, with your own API key. Not affiliated with Anthropic, Meta, WhatsApp or Telegram.</p><a href="https://github.com/VeigaPunk/agent-chat-bridge">Code and setup</a></div><video controls playsinline preload="none" poster="bridge.jpg" src="bridge-landscape.mp4"></video></section>
+</main>
+</html>
