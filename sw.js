@@ -2,7 +2,7 @@
    Offline copy of the codex, never a source of stale pages: networkFirst for
    this repo's own paths, cache only when the network fails. Sibling project
    sites on the same origin (/xbrd-spark/, /plazir-27-website/, …) and the
-   multi-megabyte /demos/ exports are not intercepted.
+   multi-megabyte /demos/ exports and /showcase/ videos are not intercepted.
    Deploys need no version bump; bump CACHE only to discard old entries. */
 const CACHE = "plazir15-v6";
 const PRECACHE = [
@@ -12,7 +12,7 @@ const PRECACHE = [
   "/assets/fonts/JetBrainsMonoNLNerdFontMono-Bold.woff2",
   "/images/hero-domes.avif"
 ];
-const OWN = /^\/(?:$|(?:index|404)\.html$|styles\.css$|main\.js$|(?:assets|images|1337b|512qa|iqrunway|siduri|snake|speedrun|tetris)\/)/;
+const OWN = /^\/(?:$|(?:index|404)\.html$|styles\.css$|main\.js$|(?:assets|images|1337b|512qa|iqrunway|showcase(?!\/.*\.mp4$)|siduri|snake|speedrun|tetris)\/)/;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
